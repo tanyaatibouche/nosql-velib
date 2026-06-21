@@ -1,14 +1,14 @@
+import os
 import requests
 import time
 from datetime import datetime, timezone
 from influxdb_client import InfluxDBClient, Point, WritePrecision
 from influxdb_client.client.write_api import SYNCHRONOUS
 
-# Config InfluxDB
-INFLUXDB_URL = "http://localhost:8086"
-INFLUXDB_TOKEN = "mytoken123"
-INFLUXDB_ORG = "efrei"
-INFLUXDB_BUCKET = "velib"
+INFLUXDB_URL = os.environ.get("INFLUXDB_URL", "http://localhost:8086")
+INFLUXDB_TOKEN = os.environ["INFLUXDB_TOKEN"]
+INFLUXDB_ORG = os.environ["INFLUXDB_ORG"]
+INFLUXDB_BUCKET = os.environ["INFLUXDB_BUCKET"]
 
 client = InfluxDBClient(url=INFLUXDB_URL, token=INFLUXDB_TOKEN, org=INFLUXDB_ORG)
 write_api = client.write_api(write_options=SYNCHRONOUS)
