@@ -1,5 +1,8 @@
 import os
+from dotenv import load_dotenv
 import requests
+
+load_dotenv()
 import time
 from datetime import datetime, timezone
 from influxdb_client import InfluxDBClient, Point, WritePrecision
